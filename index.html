@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Nord – Coaching för kvinnliga ledare och entreprenörer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            line-height: 1.6;
+            color: #000000;
+            background-color: #ffffff;
+        }
+
+        /* Header och navigation */
+        header {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-bottom: 1px solid #e7e8e6;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #68b1a7;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #000000;
+            margin-left: 2rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #68b1a7;
+        }
+
+        /* Hero sektion */
+        .hero {
+            background: linear-gradient(135deg, #e7e8e6 0%, #ffffff 100%);
+            padding: 8rem 2rem;
+            text-align: center;
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .hero .tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            color: #68b1a7;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #333333;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #68b1a7;
+            color: #ffffff;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 0;
+            transition: background-color 0.3s ease;
+            border: 2px solid #68b1a7;
+        }
+
+        .cta-button:hover {
+            background-color: #ffffff;
+            color: #68b1a7;
+        }
+
+        /* Om oss sektion */
+        .about {
+            background-color: #e7e8e6;
+            padding: 6rem 2rem;
+        }
+
+        .section-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: #333333;
+            margin-bottom: 1.5rem;
+            line-height: 1.9;
+        }
+
+        .about-highlights {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .about-highlights li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1rem;
+            color: #333333;
+        }
+
+        .about-highlights li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #68b1a7;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* Tjänster sektion */
+        .services {
+            padding: 6rem 2rem;
+            background-color: #ffffff;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background-color: #e7e8e6;
+            padding: 2.5rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #d2b385;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #68b1a7;
+        }
+
+        .service-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: #333333;
+            line-height: 1.7;
+        }
+
+        /* Philosophy sektion */
+        .philosophy {
+            background-color: #68b1a7;
+            color: #ffffff;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .philosophy h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .philosophy p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .motto {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-top: 2rem;
+        }
+
+        /* CTA sektion */
+        .cta-section {
+            background-color: #e7e8e6;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            color: #333333;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000000;
+            color: #e7e8e6;
+            padding: 3rem 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #68b1a7;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsiv design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.1rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .motto {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 4rem 1rem;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            header {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">GRAND NORD</a>
+            <nav>
+                <a href="#om-oss">Om oss</a>
+                <a href="#tjanster">Tjänster</a>
+                <a href="#kontakt">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero sektion -->
+    <section class="hero">
+        <h1>Grand Nord</h1>
+        <p class="tagline">THINK BIG!</p>
+        <p>Coaching för kvinnliga ledare och entreprenörer som vill växa med klarhet, självförtroende och intention.</p>
+        <a href="#kontakt" class="cta-button">Boka introduktionssession</a>
+    </section>
+
+    <!-- Om oss sektion -->
+    <section class="about" id="om-oss">
+        <div class="section-content">
+            <h2 class="section-title">Hur vi jobbar</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Grand Nord är ett coaching- och föreläsningsföretag med bas i Stockholm. Vi jobbar med <strong>curious women entrepreneurs</strong> – ledare och företagare som är redo att växa, söker klarhet och vågar bygga något meningsfullt.</p>
+                    <p>Vi tror på nordisk enkelhet, ärlighet och långsiktiga förändringar. Inget är standardupplägg. Allt skräddarsys efter dig och dina mål.</p>
+                    <ul class="about-highlights">
+                        <li>ICF-certifierad coach på PCC-nivå</li>
+                        <li>Fokus på långsiktiga förändringar, inte snabba fix</li>
+                        <li>Nordisk filosofi: enkelt, ärligt och hållbart</li>
+                        <li>Strikt konfidentialitet</li>
+                    </ul>
+                </div>
+                <div class="about-text">
+                    <p>Tillsammans hittar vi vad som faktiskt håller dig tillbaka – och vad du kan göra åt det.</p>
+                    <p>Det handlar om att få klarhet i dina val, bygga självförtroende och skapa rum för expansion. Du behöver någon som lyssnar utan att döma, ställer de rätta frågorna och tror på din potential.</p>
+                    <p>Det är där vi kommer in.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tjänster sektion -->
+    <section class="services" id="tjanster">
+        <div class="section-content">
+            <h2 class="section-title">Vad vi erbjuder</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">1:1</div>
+                    <h3>Individuell coaching</h3>
+                    <p>Personlig och professionell utveckling på dina villkor. Du sätter agendan – vi guidar vägen.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👥</div>
+                    <h3>Premium mastermind</h3>
+                    <p>Liten grupp kvinnor i ledning som är redo att växa tillsammans. Djupa samtal, gemensam tillväxt.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3>Grupp- och teamcoaching</h3>
+                    <p>Coaching för hela organisationer och team. Vi jobbar med kommunikation, ledarskap och kultur.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎤</div>
+                    <h3>Föreläsningar</h3>
+                    <p>Inspirerande föreläsningar om ledarskap, personlig utveckling och kvinnlig företagande.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>Friday Lab</h3>
+                    <p>Kurser, events och community för kvinnliga företagare. En plats för lärande och nätverk.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💬</div>
+                    <h3>Introduktionssession</h3>
+                    <p>Helt gratis. Vi träffas utan kostnad så vi kan se om vi är rätt för varandra.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy sektion -->
+    <section class="philosophy">
+        <h2>Vår filosofi</h2>
+        <p>Vi tror att varje person har allt de behöver redan – ibland behöver man bara hjälp att hitta det. Vi jobbar nordiskt: enkelt, ärlighet, hållbart.</p>
+        <p>Vi lyssnar. Vi ställer frågor. Vi tror på dig.</p>
+        <p class="motto">THINK BIG!</p>
+    </section>
+
+    <!-- CTA sektion -->
+    <section class="cta-section" id="kontakt">
+        <div class="section-content">
+            <h2>Redo att börja?</h2>
+            <p>Boka en introduktionssession utan kostnad. Vi träffas, lyssnar på dina mål och ser om vi kan hjälpa dig framåt.</p>
+            <a href="mailto:marianne@grandnord.se" class="cta-button">Kontakta oss</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Grand Nord. Coaching för kvinnliga ledare och entreprenörer.</p>
+        <p style="margin-top: 1rem;">Stockholm • Globalt | <a href="mailto:marianne@grandnord.se">marianne@grandnord.se</a></p>
+    </footer>
+</body>
+</html>
